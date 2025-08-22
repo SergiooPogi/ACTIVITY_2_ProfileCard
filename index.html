@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Cute Profile Card Generator 🌸</title>
+    <style>
+        /* 🌸 General Page Styling */
+        body {
+            font-family: 'Comic Sans MS', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffe6f0, #e0f7fa);
+            color: #444;
+            margin: 0;
+            padding: 2em;
+        }
+
+        /* 🌸 Headers */
+        h1 {
+            text-align: center;
+            color: #ff69b4;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px #fff;
+        }
+
+        h2, h3 {
+            color: #ff80ab;
+            font-weight: bold;
+        }
+
+        /* 🌸 Containers */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2em;
+            max-width: 1100px;
+            margin: 2em auto;
+        }
+
+        .form-section, .card-section {
+            flex: 1;
+            min-width: 350px;
+            background: #fff;
+            padding: 2em;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(255,105,180,0.2);
+            border: 3px dashed #ffb6c1;
+            transition: transform 0.3s ease;
+        }
+
+        .form-section:hover, .card-section:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 🌸 Form Styling */
+        #profile-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1em;
+        }
+
+        label {
+            font-weight: bold;
+            color: #ff69b4;
+        }
+
+        input, textarea {
+            padding: 10px;
+            border: 2px solid #ffd1dc;
+            border-radius: 12px;
+            font-size: 1rem;
+            background-color: #fff0f5;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* 🌸 File Input Button */
+        input::file-selector-button {
+            background-color: #ffb6c1;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input::file-selector-button:hover {
+            background-color: #ff80ab;
+        }
+
+        /* 🌸 Buttons */
+        button {
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #generate-btn {
+            background-color: #ff69b4;
+            color: white;
+            box-shadow: 0 4px 8px rgba(255,105,180,0.3);
+        }
+
+        #generate-btn:hover {
+            background-color: #ff80ab;
+            transform: translateY(-3px);
+        }
+
+        /* 🌸 Preview Section */
+        .preview-section {
+            margin-top: 2em;
+            padding-top: 1em;
+            border-top: 2px dotted #ffb6c1;
+        }
+
+        #preview-name, #preview-job {
+            font-style: italic;
+            color: #888;
+            word-wrap: break-word;
+        }
+
+        /* 🌸 Profile Card */
+        #profile-card {
+            border: 3px dashed #ffcce6;
+            padding: 1.5em;
+            border-radius: 20px;
+            min-height: 250px;
+            background-color: #fffafc;
+            transition: border-color 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center; 
+            position: relative;
+        }
+
+        #card-image {
+            border: 4px solid #ffb6c1;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            background-color: #fff;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(255,182,193,0.5);
+        }
+
+        #card-name {
+            font-size: 1.5rem;
+            color: #ff69b4;
+            margin-bottom: 5px;
+        }
+
+        #card-job {
+            font-size: 1.1rem;
+            color: #ff80ab;
+            margin-bottom: 10px;
+        }
+
+        #card-bio {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* 🌸 Like Section */
+        .like-section {
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            margin-top: 1.5em;
+        }
+
+        #like-btn {
+            background-color: #ffb6c1;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            padding: 10px 16px;
+            border-radius: 30px;
+            box-shadow: 0 4px 8px rgba(255,182,193,0.3);
+            transition: all 0.3s ease;
+        }
+
+        #like-btn:hover {
+            background-color: #ff80ab;
+            transform: scale(1.1);
+        }
+
+        #like-count {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌸 Cute Profile Card Generator 🌸</h1>
+    <div class="container">
+        <div class="form-section">
+            <h2>Enter Your Information</h2>
+            <form id="profile-form">
+                <label for="name-input">Name:</label>
+                <input type="text" id="name-input" name="name" placeholder="e.g., Silwen Galos Jr">
+
+                <label for="job-title-input">Job Title:</label>
+                <input type="text" id="job-title-input" name="job-title" placeholder="e.g., IT Student">
+
+                <label for="bio-input">Bio:</label>
+                <textarea id="bio-input" name="bio" rows="3" placeholder="A short bio..."></textarea>
+
+                <label for="color-input">Favorite Color:</label>
+                <input type="color" id="color-input" name="color" value="#ff69b4">
+
+                <label for="image-input">Profile Picture:</label>
+                <input type="file" id="image-input" name="image" accept="image/*">
+
+                <button type="submit" id="generate-btn">Generate Profile Card</button>
+            </form>
+
+            <div class="preview-section">
+                <h3>Real-Time Preview</h3>
+                <p>🌸 Name: <span id="preview-name"></span></p>
+                <p>💼 Job: <span id="preview-job"></span></p>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2>Your Profile Card</h2>
+            <div id="profile-card">
+                <img id="card-image" src="" alt="Profile Picture" style="display: none;">
+                <h3 id="card-name">Your Name</h3>
+                <p id="card-job">Your Job Title</p>
+                <p id="card-bio">Your Bio</p>
+                <div class="like-section">
+                    <button id="like-btn">❤️ Like</button>
+                    <p><span id="like-count">0</span> likes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const profileForm = document.getElementById('profile-form');
+        const nameInput = document.getElementById('name-input');
+        const jobTitleInput = document.getElementById('job-title-input');
+        const bioInput = document.getElementById('bio-input');
+        const colorInput = document.getElementById('color-input');
+        const imageInput = document.getElementById('image-input');
+
+        const previewName = document.getElementById('preview-name');
+        const previewJob = document.getElementById('preview-job');
+
+        const profileCard = document.getElementById('profile-card');
+        const cardName = document.getElementById('card-name');
+        const cardJob = document.getElementById('card-job');
+        const cardBio = document.getElementById('card-bio');
+        const likeBtn = document.getElementById('like-btn');
+        const likeCountSpan = document.getElementById('like-count');
+        const cardImage = document.getElementById('card-image');
+
+        let likeCount = 0;
+
+        nameInput.addEventListener('input', () => {
+            previewName.textContent = nameInput.value;
+        });
+
+        jobTitleInput.addEventListener('input', () => {
+            previewJob.textContent = jobTitleInput.value;
+        });
+
+        profileForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            cardName.textContent = nameInput.value || 'Your Name';
+            cardJob.textContent = jobTitleInput.value || 'Your Job Title';
+            cardBio.textContent = bioInput.value || 'Your Bio';
+
+            const color = colorInput.value;
+            profileCard.style.borderColor = color;
+            likeBtn.style.backgroundColor = color;
+            likeBtn.style.color = getContrastColor(color);
+
+            const file = imageInput.files?.[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    cardImage.src = e.target.result;
+                    cardImage.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                cardImage.style.display = 'none';
+                cardImage.src = '';
+            }
+        });
+
+        likeBtn.addEventListener('click', () => {
+            likeCount++;
+            likeCountSpan.textContent = likeCount;
+        });
+
+        function getContrastColor(hexColor) {
+            hexColor = hexColor.replace('#', '');
+            const r = parseInt(hexColor.substring(0, 2), 16);
+            const g = parseInt(hexColor.substring(2, 4), 16);
+            const b = parseInt(hexColor.substring(4, 6), 16);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b);
+            return luminance > 128 ? '#000000' : '#FFFFFF';
+        }
+    });
+    </script>
+</body>
+</html>
